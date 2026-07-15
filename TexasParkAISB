@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Empowerment | Training, Apps & Custom Solutions</title>
+    <style>
+        /* Modern CSS Reset & Variable Definitions */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation Header */
+        header {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 5rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Main Section Styling */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Training List Styling */
+        .module-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .module-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .module-list li::before {
+            content: "✓";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* App Download Button */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Quote / Consultation Form */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            padding: 3rem 2rem;
+            border-radius: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 0.375rem;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">AI<span>Empower</span></a>
+            <nav>
+                <a href="#training">Free Training</a>
+                <a href="#apps">Free Tools</a>
+                <a href="#quote">Get a Quote</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Learn AI for Free. Get the Apps. <span>Build the Future.</span></h1>
+        <p>We provide deep-dive AI training to help you work smarter, give you free HTML tools to boost your daily workflow, and build custom systems tailored precisely to your business requirements.</p>
+        <a href="#quote" class="cta-button">Request a Custom Solution</a>
+    </section>
+
+    <!-- Section 1: Free Training -->
+    <section id="training">
+        <div class="section-header">
+            <h2>Detailed AI Training Modules</h2>
+            <p>Practical, zero-fluff training designed to turn concepts into immediate professional leverage.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>01 / Prompt Engineering Core</h3>
+                <p>Master how LLMs think. Move past simple inputs and learn to structure complex prompts using system instructions, few-shot formatting, and temperature configurations.</p>
+                <ul class="module-list">
+                    <li>Role-playing frameworks</li>
+                    <li>Avoiding hallucination traps</li>
+                    <li>Markdown output structuring</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>02 / Workflow Automation</h3>
+                <p>Learn how to wire AI models directly into your daily toolstack. Automate report generation, draft client emails, and analyze messy datasheets in seconds.</p>
+                <ul class="module-list">
+                    <li>API connection essentials</li>
+                    <li>Zapier & Make integrations</li>
+                    <li>Setting up automated alerts</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>03 / Local & Open Source AI</h3>
+                <p>Keep your data completely private. We guide you through running highly capable open-source language models entirely on your own local machinery.</p>
+                <ul class="module-list">
+                    <li>Setting up Ollama locally</li>
+                    <li>Hardware requirements</li>
+                    <li>Offline-safe research bots</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Free Apps Download -->
+    <section id="apps" style="background-color: rgba(30, 41, 59, 0.3);">
+        <div class="section-header">
+            <h2>Downloadable HTML Apps</h2>
+            <p>Single-file tools you can download and run completely offline in your browser. Fully functional, secure, and ready to use.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Regex Generator Tool</h3>
+                <p>An interactive utility that lets you describe what text pattern you want to match in plain English, and outputs a tested, ready-to-use Regular Expression pattern.</p>
+                <!-- REPLACE 'regex_tool.html' with the actual path to your file once uploaded -->
+                <a href="regex_tool.html" download class="download-btn">Download App (.html)</a>
+            </div>
+            <div class="card">
+                <h3>Markdown Preview & Sanitizer</h3>
+                <p>Paste raw Markdown text, preview it instantly in real-time, clean up broken tags, and copy polished HTML directly to your clipboard.</p>
+                <!-- REPLACE 'markdown_preview.html' with the actual path to your file once uploaded -->
+                <a href="markdown_preview.html" download class="download-btn">Download App (.html)</a>
+            </div>
+            <div class="card">
+                <h3>Local Prompt Playground</h3>
+                <p>A structured framework to save and organize your favorite prompt templates. Keep your custom-built workspace prompts safely backed up locally.</p>
+                <!-- REPLACE 'prompt_playground.html' with the actual path to your file once uploaded -->
+                <a href="prompt_playground.html" download class="download-btn">Download App (.html)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Quote & Assistance Request -->
+    <section id="quote">
+        <div class="section-header">
+            <h2>Need a Tailored AI Solution?</h2>
+            <p>Let's build together. Send over a description of the application, research, or automation you need, and we'll reply with an action plan and custom quote.</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID_HERE" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="jane@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="service">What do you need help with?</label>
+                    <select id="service" name="service_type" required>
+                        <option value="" disabled selected>Select an option...</option>
+                        <option value="custom-app">Custom Web Application (.html or full-stack)</option>
+                        <option value="research">Technical AI / Market Research</option>
+                        <option value="automation">Workflow / Internal Process Automation</option>
+                        <option value="other">Something else</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Describe your requirements & budget parameters</label>
+                    <textarea id="message" name="message" rows="6" required placeholder="Tell us what you want to build, what pain point it solves, and any technical parameters we should consider..."></textarea>
+                </div>
+                <button type="submit">Send Request & Get Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AI Empower. All rights reserved. Built to help humans scale with systems.</p>
+    </footer>
+
+</body>
+</html>
